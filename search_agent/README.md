@@ -8,6 +8,7 @@ The same agent is written twice, so the two ways of giving an agent a tool can b
 |---|---|---|---|
 | [`tavily_tool_agent.py`](tavily_tool_agent.py) | Ready-made `TavilySearch` | `langchain-tavily` | Fastest start, no tool code to write |
 | [`custom_tool_agent.py`](custom_tool_agent.py) | Hand-written `@tool` wrapping `TavilyClient` | `tavily-python` | Full control over the tool's name, docstring and return value |
+| [`structured_agent.py`](structured_agent.py) | Ready-made `TavilySearch` + `response_format` | `pydantic` | The answer comes back as a form (`answer` + `sources`) instead of free text |
 
 Both packages are in `pyproject.toml`, but they are different things: `tavily-python` is Tavily's own client (`from tavily import TavilyClient`), `langchain-tavily` is LangChain's wrapper (`from langchain_tavily import TavilySearch`).
 
