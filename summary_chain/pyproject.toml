@@ -1,0 +1,22 @@
+[project]
+name = "langchain-course"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "RahatVortex98", email = "r072islam@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "langchain>=1.7.1",
+    "langchain-google-genai>=4.6.1",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+    "isort>=9.0.2",
+]
+
+

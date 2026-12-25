@@ -30,6 +30,7 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 
 | Project | What it is |
 |---|---|
+| [`summary_chain/`](summary_chain/main.py) | The first chain: prompt template → Gemini → output parser, summarising a text |
 | [`search_agent/`](search_agent/README.md) | A tool-calling search agent (Gemini + Tavily), written twice: with a ready-made tool and with a custom tool |
 
 ## What this repo shows
@@ -62,11 +63,11 @@ Requirements: [uv](https://docs.astral.sh/uv/), a Gemini API key from [Google AI
 
 ```powershell
 git clone https://github.com/RahatVortex98/LangChain.git
-cd LangChain
+cd LangChain/summary_chain
 uv sync
 ```
 
-Create a `.env` file in the project root (it is git-ignored). Use your own values:
+Create a `.env` file inside `summary_chain/` (it is git-ignored). Use your own values:
 
 ```env
 GOOGLE_API_KEY=your_gemini_key
