@@ -22,6 +22,6 @@ uv sync
 uv run python main.py
 ```
 
-Comments in `main.py` are in simple Bengali on purpose, so the code is easy to revisit later. The sample text in `main.py` comes from the course; replace it with your own text.
+Comments in `main.py` are written in very simple English on purpose, so the code is easy to revisit later. The sample text in `main.py` comes from the course; replace it with your own text.
 
 The next project, [`../search_agent`](../search_agent/README.md), adds tools and an agent on top of this idea.

@@ -19,6 +19,7 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 - [Core concepts](#core-concepts)
 - [The first chain](#the-first-chain)
 - [Setup journey, step by step](#setup-journey-step-by-step)
+- [Starting a new lesson folder](#starting-a-new-lesson-folder)
 - [LangSmith tracing](#langsmith-tracing)
 - [Troubleshooting](#troubleshooting)
 - [Research notes and lessons learned](#research-notes-and-lessons-learned)
@@ -155,6 +156,39 @@ How the project was created, in order, with the reason for each step.
 7. **Smoke test the model** with a one-line prompt before running bigger code. *Why:* if it works, the key, the packages and the model name are all proven.
 8. **Build the chain** (prompt → model → parser) and run it.
 9. **Turn on LangSmith tracing** and confirm a trace arrives.
+
+## Starting a new lesson folder
+
+Each lesson lives in its own folder (`summary_chain/`, `search_agent/`, ...). To start the next one (example: `pydantic_lesson`):
+
+1. **Go to the repo folder.**
+   ```powershell
+   cd F:\LangChain
+   ```
+2. **Create the project with no git inside it.**
+   ```powershell
+   uv init --vcs none pydantic_lesson
+   ```
+   *Why `--vcs none`:* plain `uv init` creates a second `.git` folder inside the folder, and then the main repo treats it as an embedded repo.
+   *Why not just `pydantic`:* a folder named after a library makes uv name the project after that library, and `uv add` then fails with a self-dependency error. Use a name like `pydantic_lesson`.
+3. **Go inside.**
+   ```powershell
+   cd pydantic_lesson
+   ```
+4. **Add the libraries.**
+   ```powershell
+   uv add langchain langchain-google-genai python-dotenv pydantic
+   ```
+5. **Create `.gitignore` so the key never reaches git.**
+   ```powershell
+   Set-Content .gitignore ".env`n.venv`n__pycache__/"
+   ```
+6. **Create `.env`** with `GOOGLE_API_KEY=your_key`. Never paste the key in chat or commit it.
+7. **Run it.**
+   ```powershell
+   uv run python main.py
+   ```
+   Seeing `Hello from pydantic-lesson!` means the setup works. Then replace the generated `main.py` with the lesson code.
 
 ## LangSmith tracing
 

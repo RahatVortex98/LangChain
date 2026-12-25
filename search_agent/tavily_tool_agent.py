@@ -1,58 +1,59 @@
 """Search agent using the ready-made Tavily tool from the langchain-tavily package."""
 
 # ============================================================
-# এই ফাইলটা কী করে? (একদম সহজ করে)
+# What does this file do? (super simple)
 # ------------------------------------------------------------
-# ধরো একটা রোবট বন্ধু আছে। তুমি তাকে প্রশ্ন করলে।
-# সে নিজে নিজে ইন্টারনেটে খোঁজে, উত্তর পড়ে, তারপর তোমাকে বলে।
-#   রোবটের মাথা   = llm   (Gemini)
-#   রোবটের টুল    = tools (ইন্টারনেটে খোঁজার যন্ত্র, নাম Tavily)
-#   রোবট বন্ধু    = agent (মাথা + টুল একসাথে)
-# এই ফাইলে খোঁজার যন্ত্রটা তৈরি-করা, আমাদের কিছু লিখতে হয়নি।
+# Imagine a robot friend. You ask it a question.
+# It searches the internet by itself, reads what it finds,
+# and then tells you the answer.
+#   robot's brain  = llm   (Gemini)
+#   robot's tool   = tools (a machine that searches the internet: Tavily)
+#   robot friend   = agent (brain + tool together)
+# In this file the search machine is ready-made. We write nothing for it.
 # ============================================================
 
-# .env ফাইল থেকে গোপন চাবি (API key) পড়ার জন্য
+# Reads secret keys (API keys) from the .env file
 from dotenv import load_dotenv
 
-# agent বানানোর যন্ত্র
+# The machine that builds an agent
 from langchain.agents import create_agent
 
-# যেকোনো কোম্পানির AI মডেল এক লাইনে বানানোর যন্ত্র
+# Builds an AI model from any company in one line
 from langchain.chat_models import init_chat_model
 
-# প্রশ্নটাকে "মানুষের পাঠানো মেসেজ" হিসেবে মুড়ে দেওয়ার খাম
+# An envelope that marks our question as "a message from a human"
 from langchain.messages import HumanMessage
 
-# তৈরি-করা খোঁজার টুল (langchain-tavily প্যাকেজ থেকে)
+# The ready-made search tool (from the langchain-tavily package)
 from langchain_tavily import TavilySearch
 
-# চাবিগুলো .env থেকে তুলে আনো। এটা সবার আগে চালাতে হয়,
-# নইলে মডেল চাবি খুঁজে পাবে না
+# Load the keys from .env. Do this first,
+# or the model cannot find its key.
 load_dotenv()
 
-# রোবটের মাথা বানানো (Gemini)
+# Build the robot's brain (Gemini)
 llm = init_chat_model("google_genai:gemini-3.5-flash-lite")
 
-# রোবটের হাতে যন্ত্র দেওয়া। বন্ধনীর [ ] ভেতরে একাধিক যন্ত্র রাখা যায়
+# Give the robot its tools. The [ ] brackets can hold more than one tool.
 tools = [TavilySearch()]
 
-# মাথা + যন্ত্র জুড়ে রোবট বন্ধু (agent) তৈরি
+# Put the brain and the tools together to make the robot friend (agent)
 agent = create_agent(model=llm, tools=tools)
 
 
 def main():
-    # agent-কে প্রশ্ন পাঠানো। .invoke মানে "এই কাজটা চালাও"
-    # প্রশ্নটা একটা মেসেজের তালিকায় ("messages") রেখে পাঠাতে হয়
+    # Send the question to the agent. .invoke means "run this job".
+    # The question goes inside a list of messages ("messages").
     result = agent.invoke(
         {"messages": HumanMessage(content="Find out 3 jobs from linkedin based on Langchain")}
     )
 
-    # পুরো কথোপকথন দেখাবে: প্রশ্ন, খোঁজা, ফলাফল, আর শেষ উত্তর
-    # শেষ উত্তরটা সবার শেষে থাকে
+    # Shows the whole conversation: the question, the searching, the results,
+    # and the final answer. The final answer is at the very end.
     print(result)
 
 
-# এই ফাইল সরাসরি চালালে main() চলবে।
-# অন্য ফাইল থেকে import করলে চলবে না
+# Runs main() only when you run this file directly,
+# not when another file imports it.
 if __name__ == "__main__":
     main()
