@@ -12,6 +12,7 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 
 ## Contents
 
+- [Projects](#projects)
 - [What this repo shows](#what-this-repo-shows)
 - [Stack](#stack)
 - [Quick start](#quick-start)
@@ -24,6 +25,12 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 - [Roadmap](#roadmap)
 - [Security](#security)
 - [References](#references)
+
+## Projects
+
+| Project | What it is |
+|---|---|
+| [`search_agent/`](search_agent/README.md) | A tool-calling search agent (Gemini + Tavily), written twice: with a ready-made tool and with a custom tool |
 
 ## What this repo shows
 
