@@ -1,4 +1,4 @@
-# E-commerce agent: the agent loop, written by hand
+# E-commerce agent: the agent loop, written by hand (two ways)
 
 A shopping assistant that answers questions like *"what is the price of a laptop in gold tier?"* using two tools. The point of this project is to see the **agent loop** with no `create_agent` hiding it: LangChain's `bind_tools`, `tool_calls` and `ToolMessage`, plus our own `for` loop.
 
@@ -6,6 +6,17 @@ A shopping assistant that answers questions like *"what is the price of a laptop
 |---|---|
 | `get_product_price(product)` | Looks up a price in a small catalog |
 | `apply_discount(price, discount_tier)` | Takes `bronze` 5%, `silver` 10% or `gold` 15% off a price |
+
+## Two versions
+
+| File | How the model asks for tools |
+|---|---|
+| [`1_agent_loop_langchain_tool_calling.py`](1_agent_loop_langchain_tool_calling.py) | Function calling: `bind_tools`, `tool_calls`, `ToolMessage` |
+| [`2_react_prompt_agent.py`](2_react_prompt_agent.py) | ReAct prompt: plain text `Thought / Action / Action Input / Observation`, parsed with regex, history kept in a growing `scratchpad` string |
+
+The second file is based on the course instructor's code. Only the model (Gemini instead of Ollama) and the data (our catalog) were changed, and the original Ollama lines are kept as comments. It has **not been run end to end yet**. Things to check on the first run: the `stop` word with Gemini, and `response.text`.
+
+ReAct trade-off: it works with models that have no tool calling, but reading text with regex is fragile if the model does not follow the format.
 
 ## How the loop works
 
