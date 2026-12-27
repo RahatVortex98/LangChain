@@ -32,6 +32,7 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 | Project | What it is |
 |---|---|
 | [`summary_chain/`](summary_chain/main.py) | The first chain: prompt template → Gemini → output parser, summarising a text |
+| [`e_commerce_agent/`](e_commerce_agent/README.md) | The agent loop written by hand: two tools, `bind_tools`, `ToolMessage` and a `for` loop (no `create_agent`) |
 | [`search_agent/`](search_agent/README.md) | A tool-calling search agent (Gemini + Tavily), written twice: with a ready-made tool and with a custom tool |
 
 ## What this repo shows
