@@ -35,6 +35,7 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 | [`e_commerce_agent/`](e_commerce_agent/README.md) | The agent loop written by hand: two tools, `bind_tools`, `ToolMessage` and a `for` loop (no `create_agent`) |
 | [`search_agent/`](search_agent/README.md) | A tool-calling search agent (Gemini + Tavily), written twice: with a ready-made tool and with a custom tool |
 | [`chatbot/`](chatbot/README.md) | A Streamlit web page: type a question, Gemini answers it (prompt \| llm \| parser chain, no memory yet) |
+| [`agent_template/`](agent_template/README.md) | A copy-and-change template for any agent: model, tools, `create_agent`, `ask()` |
 
 ## What this repo shows
 
