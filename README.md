@@ -36,6 +36,9 @@ A learning log and working starter for building LLM apps with **LangChain**, wri
 | [`search_agent/`](search_agent/README.md) | A tool-calling search agent (Gemini + Tavily), written twice: with a ready-made tool and with a custom tool |
 | [`chatbot/`](chatbot/README.md) | A Streamlit web page: type a question, Gemini answers it (prompt \| llm \| parser chain, no memory yet) |
 | [`agent_template/`](agent_template/README.md) | A copy-and-change template for any agent: model, tools, `create_agent`, `ask()` |
+| [`lang/`](lang/README.md) | Lessons: tools, structured output, memory with `thread_id`, summarization middleware |
+| [`pydantic_lesson/`](pydantic_lesson/README.md) | Structured output: Pydantic, TypedDict and dataclass |
+| [`fast_api/`](fast_api/README.md) | A chain served as a web API with FastAPI and LangServe |
 
 ## What this repo shows
 

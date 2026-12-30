@@ -1,4 +1,4 @@
-# E-commerce agent: the agent loop, written by hand (two ways)
+# E-commerce agent: the agent loop, three ways
 
 A shopping assistant that answers questions like *"what is the price of a laptop in gold tier?"* using two tools. The point of this project is to see the **agent loop** with no `create_agent` hiding it: LangChain's `bind_tools`, `tool_calls` and `ToolMessage`, plus our own `for` loop.
 
@@ -7,12 +7,13 @@ A shopping assistant that answers questions like *"what is the price of a laptop
 | `get_product_price(product)` | Looks up a price in a small catalog |
 | `apply_discount(price, discount_tier)` | Takes `bronze` 5%, `silver` 10% or `gold` 15% off a price |
 
-## Two versions
+## Versions
 
 | File | How the model asks for tools |
 |---|---|
 | [`1_agent_loop_langchain_tool_calling.py`](1_agent_loop_langchain_tool_calling.py) | Function calling: `bind_tools`, `tool_calls`, `ToolMessage` |
 | [`2_react_prompt_agent.py`](2_react_prompt_agent.py) | ReAct prompt: plain text `Thought / Action / Action Input / Observation`, parsed with regex, history kept in a growing `scratchpad` string |
+| [`4_langchain_react_agent.py`](4_langchain_react_agent.py) | ReAct the LangChain way: `create_react_agent` + `AgentExecutor` (`langchain_classic`) |
 
 The second file is based on the course instructor's code. Only the model (Gemini instead of Ollama) and the data (our catalog) were changed, and the original Ollama lines are kept as comments. It has **not been run end to end yet**. Things to check on the first run: the `stop` word with Gemini, and `response.text`.
 
@@ -46,8 +47,6 @@ Example, `"what is the price of laptop in gold tier?"`:
 `MAX_ITERATIONS` (10) stops an endless loop.
 
 ## Run
-
-This folder has no `pyproject.toml` of its own yet. It needs `langchain`, `langchain-google-genai`, `langsmith` and `python-dotenv`. Create a project for it first (see the main README, "Starting a new lesson folder"), then:
 
 ```powershell
 # .env needs GOOGLE_API_KEY (LangSmith variables are optional)
